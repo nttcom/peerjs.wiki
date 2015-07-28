@@ -23,6 +23,7 @@ Adapter.jsは下記サイトから直接ダウンロードするかCDN経由で�
 ```
 
 Adapter.jsを定義したHTMLファイルにIE/Safariでアクセスすると、ブラウザ上部にTemasysプラグインのインストールを促すメッセージが表示されるのでインストールします。またインストール後は一度ブラウザを再起動させてください。
+
 ![Plugin Install Bar in IE and Safari](images/plugin_install.png)
 
 ##2. JavaScriptコードを書き換える
