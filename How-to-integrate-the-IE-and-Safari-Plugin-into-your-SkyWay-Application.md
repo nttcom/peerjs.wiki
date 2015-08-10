@@ -54,6 +54,6 @@ attachMediaStream( $('#my-video')[0], stream );
 
 [Sample app](https://github.com/nttcom/peerjs/blob/master/examples/plugin-examples/index.html)
  
-### Other function
+### Other functions
 Other functions(for example DataChanel) are work in progress.
 Please wait momentarily.
