@@ -48,7 +48,7 @@ attachMediaStream( $('#my-video')[0], stream );
 ```
 **※ attachMediaStream関数は video element が作成された後に呼び出してください。作成前に呼び出すことはできません。**
 
-Pluginを使用したsampleアプリは[こちら](https://github.com/nttcom/peerjs/blob/master/examples/plugin-examples/index.html)を参照してください
+Pluginを使用したsampleアプリは[こちら](https://skyway.io/examples/iesafari-examples/)を参照してください
  
 ### その他
 その他の機能（DataChanel等）は現在対応中となります。
