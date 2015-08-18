@@ -52,7 +52,7 @@ attachMediaStream( $('#my-video')[0], stream );
 
 **※ AttachMediaStream MUST be called AFTER the <video> element was injected into the DOM. You CANNOT call attachMediaStream on a <video> element you are creating in your JS code but haven't injected yet.**
 
-[Sample app](https://github.com/nttcom/peerjs/blob/master/examples/plugin-examples/index.html)
+[Sample app](https://skyway.io/examples/iesafari-examples/)
  
 ### Other functions
 Other functions(for example DataChanel) are work in progress.
