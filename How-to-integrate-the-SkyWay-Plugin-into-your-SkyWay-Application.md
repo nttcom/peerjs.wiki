@@ -1,13 +1,11 @@
-#![AdapterJS](http://temasys.github.io/resources/img/adapterjs.svg)
+#How to integrate the SkyWay Plugin into your SkyWay Application
 
-> Creating a common API for WebRTC in the browser
+##Abstract
+This page explains how to integrate the SkyWay Plugin　into your SkyWay App, making it compatible with Safari and Internet Explorer.
 
 Find the most recent version hosted on our CDN.
 
-- Minified version: `//cdn.temasys.com.sg/adapterjs/0.11.x/adapter.min.js`
-- Debug version `//cdn.temasys.com.sg/adapterjs/0.11.x/adapter.debug.js`
 - Minified version (with screensharing changes): `//cdn.temasys.com.sg/adapterjs/0.11.x/adapter.screenshare.min.js`
-- Debug version (with screensharing changes)`//cdn.temasys.com.sg/adapterjs/0.11.x/adapter.screenshare.js`
 
 Part of the [Skylink WebRTC](http://skylink.io/web) toolkit.
 
