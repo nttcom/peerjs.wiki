@@ -61,7 +61,7 @@ AdapterJS.webRTCReady(function(isUsingPlugin) {
 
 
 ### 2 - Playing streams
-プラグインによりMediaStreamを扱うためには、以下のhelper関数を用いて\<audio>/\<video>エレメントを<object>に変換する必要があります。
+プラグインによりMediaStreamを扱うためには、以下のhelper関数を用いて\<audio>/\<video>エレメントを\<object>に変換する必要があります。
 
 
 ##### `attachMediaStream(element, stream)`
