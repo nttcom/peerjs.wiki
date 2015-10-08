@@ -1,10 +1,24 @@
 #IE and Safari plugin導入手順
 
 ##注意事項
-**現在、本機能は実験的な提供（ベータ版）となります。一切の動作保証は致しかねますので、ご容赦ください。**
+**本プラグインはSkyWayで公式にサポートしているものではありません。一切の動作保証は致しかねますので、ご容赦ください。
+サポートを必要とされる場合にはSkyWay公式サポートのプラグインをご使用頂く必要がございます。ご希望の方は別途こちらの[お問い合わせ](https://skyway.io/ds/)からご連絡ください。**
+
 
 ##概要
-ここではTemasysCommunications社 (https://www.temasys.com.sg/) が配布しているIE/Safari Pluginを使って、WebRTC非対応のInternet ExplorerやSafariでもSkyWayを利用できるようにする方法をご紹介いたします。
+ここでは[Temasys Communications Pte. Ltd.](https://www.temasys.com.sg/)が無料で配布しているIE/Safari Pluginを使い、WebRTC非対応のInternet ExplorerやSafariでもSkyWayを利用できるようにする方法をご紹介いたします。
+
+
+##動作対象
+|  |Win7<br>IE9|Win7<br>IE10|Win7<br>IE11|Win8.1<br>IE11|OSX 10.9<br>Safari 7.X|OSX 10.10<br>Safari 8.0|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|GetUserMedia|○|○|○|○|○|○|
+|MediaStream|○|○|○|○|○|○|
+|PeerConnection|○|○|○|○|○|○|
+|DataChannel|Strings only|Strings only|＊|＊|＊|＊|
+＊ Strings, Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array
+
+<br>
 
 ##1. HTMLコードにAdapterJSを組み込み、Pluginをインストールする
 Adapter.jsはTemasysCommunications社が提供しているpolyfillsです。WebRTCをサポートしていないIEやSafariがgetUserMediaや RTCPeerConnectionを利用しようとした際に、Temasys社のIE/Safari pluginのインストールサポートをしてくれます。
@@ -20,14 +34,21 @@ Adapter.jsは下記サイトから直接ダウンロードするかCDN経由で�
   <link rel="stylesheet" href="style.css">
   <script type="text/javascript" src="//cdn.temasys.com.sg/adapterjs/0.11.x/adapter.min.js"></script>
   <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.8/jquery.min.js"></script>
+...
+...
+</head>
+</html>
 ```
 
 Adapter.jsを定義したHTMLファイルにIE/Safariでアクセスすると、ブラウザ上部にTemasysプラグインのインストールを促すメッセージが表示されるのでインストールします。またインストール後は一度ブラウザを再起動させてください。
 
-![Plugin Install Bar in IE and Safari](images/plugin_install.png)
+![Plugin Install Bar in IE and Safari](http://temasys.github.io/resources/img/adapterheader.png)
+
+<br>
 
 ##2. JavaScriptコードを書き換える
-### AdapterJS.webRTCReady関数
+
+### 1 - AdapterJS.webRTCReady関数
 プラグインを読み込むのに多少時間がかかる(~100ms)ため、WebRTC APIを呼ぶ際は下記のようなコールバック関数(AdapterJS.webRTCReady)を記述します。
 ```javascript
 AdapterJS.webRTCReady(function(isUsingPlugin) {
@@ -36,20 +57,57 @@ AdapterJS.webRTCReady(function(isUsingPlugin) {
     getUserMedia(constraints, successCb, failCb);
 });
 ```
-
 詳細は[こちら](https://temasys.atlassian.net/wiki/display/TWPP/How+to+integrate+the+Temasys+WebRTC+Plugin+into+your+website)を参照してください
 
-### attachMediaStream関数
-attachMediaStream関数を用いて、video elementにstreamをアタッチします
-`Example`
-```javascript
-//$('#my-video').prop('src', URL.createObjectURL(stream));
-attachMediaStream( $('#my-video')[0], stream );
-```
-**※ attachMediaStream関数は video element が作成された後に呼び出してください。作成前に呼び出すことはできません。**
 
-Pluginを使用したsampleアプリは[こちら](https://skyway.io/examples/iesafari-examples/)を参照してください
- 
-### その他
-その他の機能（DataChanel等）は現在対応中となります。
-しばらくお待ちください。
+### 2 - Playing streams
+プラグインによりMediaStreamを扱うためには、以下のhelper関数を用いて\<audio>/\<video>エレメントを<object>に変換する必要があります。
+
+
+##### `attachMediaStream(element, stream)`
+
+- Feeds a MediaStream object into video and audio tags.
+Calling attachMediaStream(element, null) will detach any existing stream from the element. The stream will still be running and available to be attached to any rendering element.
+```javascript
+myVideoElement = attachMediaStream(myVideoElement, myStream);
+```
+
+##### `reattachMediaStream(elementFrom, elementTo)`
+
+- Feeds a MediaStream from one video or audio tag into another.
+```javascript
+toVideoElement = reattachMediaStream(toVideoElement, fromVideoElement);
+```    
+<br>
+attachMediaStream、reattachMediaStreamを使う際は、以下の例のようにコードを書き換えてください。
+
+Example:
+```javascript
+// ** original code **
+//$('#my-video').prop('src', URL.createObjectURL(stream));
+
+// ** new code **
+$('#my-video')[0] = attachMediaStream($('#my-video')[0], stream);
+```
+<br>
+
+-  \<audio>/\<video>エレメントを追加する場合は、追加する毎にコード上で同様の変更が必要です
+-  \<audio>/\<video>エレメントにCSSを適用している場合は、\<object>エレメントにも適用するよう修正する必要があります
+-  ChromeやFirefoxにおいては、attachMediaStream関数、reattachMediaStream関数は、オリジナルの\<audio>/\<video>タグを返します
+
+<br>
+
+| **※ 注意** |
+|:--|
+| attachMediaStream関数は \<audio>/\<video>エレメントがDOM上に作成された後に呼び出してください。\<audio>/\<video>エレメント作成前に呼び出すことはできません。 |
+
+<br>
+
+## 3. ScreenShare機能
+- ScreenShare機能はTemasys社のプラグイン(free版)では利用することができません
+- IE, SafariでScreenShare機能をご利用されたい場合は、SkyWay公式サポートのプラグインをご使用頂く必要がございます。ご希望の方は別途こちらの[お問い合わせ](https://skyway.io/ds/)からご連絡ください。
+
+<br>
+
+## 4. Sampleアプリ
+プラグインを使用したSampleアプリは[こちら](https://skyway.io/examples/iesafari-examples/)です。IE, Safariでアクセスし動作をご確認ください。
