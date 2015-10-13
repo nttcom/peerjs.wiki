@@ -102,7 +102,7 @@ $('#my-video')[0] = attachMediaStream($('#my-video')[0], stream);
 <br>
 
 ## 3. ScreenShare機能
-- ScreenShare機能はTemasys社の配布するプラグインでは利用することができません
+- ScreenShare機能はTemasys社の無料配布するプラグインでは利用することができません
 
 
 <br>
