@@ -1,7 +1,7 @@
 #How to integrate the IE and Safari Plugin into your SkyWay Application
 
 ##NOTE
-**This plugin is not officially supported by SkyWay. We make no guarantees and cannot provide support. If you require support, you need to contact us at [here](https://skyway.io/ds/) to use our official SkyWay Plugin.**
+**This plugin is not officially supported by SkyWay. We make no guarantees and cannot provide support. If you require support, you need to contact us at [ContactForm on Dashboard](https://skyway.io/ds/) to use our official SkyWay Plugin.**
 
 ##Abstract
 This page explains how to integrate the IE and Safari Plugin(for free) supported by [Temasys Communications Pte. Ltd.](https://www.temasys.com.sg/) into your SkyWay App, making it compatible with Safari and Internet Explorer.
