@@ -102,8 +102,8 @@ $('#my-video')[0] = attachMediaStream($('#my-video')[0], stream);
 <br>
 
 ## 3. ScreenShare機能
-- ScreenShare機能はTemasys社のプラグイン(free版)では利用することができません
-- IE, SafariでScreenShare機能をご利用されたい場合は、SkyWay公式サポートのプラグインをご使用頂く必要がございます。ご希望の方は別途こちらの[お問い合わせ](https://skyway.io/ds/)からご連絡ください。
+- ScreenShare機能はTemasys社の配布するプラグインでは利用することができません
+
 
 <br>
 
