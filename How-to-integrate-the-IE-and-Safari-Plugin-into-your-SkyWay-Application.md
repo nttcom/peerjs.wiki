@@ -1,10 +1,12 @@
 #How to integrate the IE and Safari Plugin into your SkyWay Application
 
 ##NOTE
-**This plugin is not officially supported by SkyWay. We make no guarantees and cannot provide support. If you require support, you need to contact us at [Contact Form on Dashboard](https://skyway.io/ds/) to use our official SkyWay Plugin.**
+This page explains how to integrate the IE and Safari Plugin (free) supported by [Temasys Communications Pte. Ltd.](https://www.temasys.com.sg/) into your SkyWay App, making it compatible with Safari and Internet Explorer.
 
-##Abstract
-This page explains how to integrate the IE and Safari Plugin(for free) supported by [Temasys Communications Pte. Ltd.](https://www.temasys.com.sg/) into your SkyWay App, making it compatible with Safari and Internet Explorer.
+If you're considering using the IE/Safari plugin, please first confirm the correct operation of your SkyWay application using Temasys's free plugin.
+(This plugin is not officially supported by SkyWay. We make no guarantees and cannot provide support.)
+
+**If you require support or want to use screen sharing in IE or Safari, it is necessary to use our official SkyWay Plugin. In this case, please contact us through [the Contact Form](https://skyway.io/ds/) on the SkyWay Dashboard.**
 
 ##Compatibility Matrix
 |  |Win7<br>IE9|Win7<br>IE10|Win7<br>IE11|Win8.1<br>IE11|OSX 10.9<br>Safari 7.X|OSX 10.10<br>Safari 8.0|
@@ -111,7 +113,6 @@ $('#my-video')[0] = attachMediaStream($('#my-video')[0], stream);
 
 ## 3. Screen sharing feature
 - Screen sharing is NOT available in the Free version of the Temasys IE and Safari Plugin.
-- If you want to use screen sharing in IE or Safari, please contact us at [here](https://skyway.io/ds/) for information about our official SkyWay IE and Safari Plugin.
 
 <br>
 
