@@ -22,8 +22,8 @@ IE/Safari Pluginの導入を検討のお客様は、まず[Temasys Communication
 Adapter.jsはTemasysCommunications社が提供しているpolyfillsです。WebRTCをサポートしていないIEやSafariがgetUserMediaや RTCPeerConnectionを利用しようとした際に、Temasys社のIE/Safari pluginのインストールサポートをしてくれます。
 Adapter.jsは下記サイトから直接ダウンロードするかCDN経由で取得し、自身のHTMLコードに取り込んでください。
 - https://github.com/Temasys/AdapterJS
-- Minified version: `//cdn.temasys.com.sg/adapterjs/0.11.x/adapter.min.js`
-- Debug version `//cdn.temasys.com.sg/adapterjs/0.11.x/adapter.debug.js`
+- Minified version: `//cdn.temasys.com.sg/adapterjs/0.12.x/adapter.min.js`
+- Debug version `//cdn.temasys.com.sg/adapterjs/0.12.x/adapter.debug.js`
 
 ```javascript
 <html>
