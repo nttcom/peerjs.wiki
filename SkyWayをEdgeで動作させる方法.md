@@ -2,11 +2,11 @@
 
 【注意】Edgeブラウザや利用するライブラリのアップデートに伴い、利用できなくなる可能性があります。予めご了承下さい。
 
-### はじめに
+### 1. はじめに
 
 ここでは、[adapter.js](https://github.com/fippo/adapter/tree/shim-ortc)（Philipp Hancke氏が開発中のshim-ortcブランチ版）を用いて、SkyWayが提供するPeerJSライブラリを、マイクロソフトの[Edgeブラウザ](https://dev.windows.com/en-us/microsoft-edge/platform/changelog/)（Insider Preview）上で動作させる方法について解説します。
 
-### 動作条件
+### 2. 動作条件
 
 #### 準備するのも
 
@@ -18,12 +18,22 @@
 
 * 動作確認を行った時点のバージョンを記載していますが、新しいバージョンでも動く可能性があります。
 
-#### 利用可能機能
+#### SkyWay TURNサービスの申し込み
+
+Microsoft Edgeの動作確認を行ったバージョンでは、STUNサーバの指定が出来ません。そのため、SkyWayのTURNサービスをご利用頂くか、独自でTURNサーバをご用意下さい。
+
+  - SkyWay TURNサービスの申し込みは[こちら](https://skyway.io/ds/turnrequest)
+
+#### 利用可能機能について
+
+Microsoft Edgeの動作確認を行ったバージョンで利用できる機能と、ブラウザの組み合わせは以下のとおりです。
+
 |  |Edge-to-Edge|Edge-to-Chrome|Chrome-to-Edge|Edge-to-Firefox|Firefox-to-Edge|
 |:---:|:---:|:---:|:---:|:---:|:---:|
 |MediaChannel（Audio）|○|○|○|○|○|
-|MediaChannel（Video）|○|x|x|x|x|
+|MediaChannel（Video）※1|○|x|x|x|x|
 |DataChannel|x|x|x|x|x|
 
-※ getUserMediaはEdgeのStable版で対応済み
-※ MediaChannel（Video）については、現在EdgeはH.264UCコーデックのみ対応のため、他ブラウザとの接続ができない
+  ※1 MediaChannel（Video）については、Edge側がH.264UCコーデックしか対応していないため、他ブラウザとの相互接続は出来ません
+
+### 3. 開発方法
