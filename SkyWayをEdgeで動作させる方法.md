@@ -12,7 +12,7 @@
 
 |ソフトウェア|動作確認バージョン|入手方法|
 |:---:|:---:|:---|
-|peerjs|support_ortc branchの最新コミット|[NTTComのGithub](https://github.com/nttcom/peerjs/tree/support_ortc)<BR>[SkyWayのホスティング](https://skyway.io/dist/dev/0.3/peer.js)|
+|peerjs|support_ortcブランチの最新コミット|[NTTComのGithub](https://github.com/nttcom/peerjs/tree/support_ortc)<BR>[SkyWayのホスティング](https://skyway.io/dist/dev/0.3/peer.js)|
 |Microsoft Edge|25.10576.0.0|Windows 10 Pro Insider Preview Build 10576に同梱|
 |adapter.js|コミットID：795da688e6d136d5ec515c6eb5921fd6f4c96258|[Philipp Hancke氏のGithub](https://github.com/fippo/adapter/tree/795da688e6d136d5ec515c6eb5921fd6f4c96258)<BR>[SkyWayのホスティング](https://skyway.io/dist/dev/webrtc-shim/adapter.js)|
 
