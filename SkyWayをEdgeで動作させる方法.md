@@ -37,3 +37,32 @@ Microsoft Edgeの動作確認を行ったバージョンで利用できる機能
   ※1 MediaChannel（Video）については、Edge側がH.264UCコーデックしか対応していないため、他ブラウザとの相互接続は出来ません
 
 ### 3. 開発方法
+
+#### ライブラリを読みこませる
+
+以下のとおり、adpter.jsとpeer.jsを読み込ませて下さい。尚、読み込みの順序としてはadapter.jsが先になるようにして下さい。
+
+```html
+<html>
+<head>
+  <title>PeerJS - Video chat example</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.8/jquery.min.js"></script>
+  <script type="text/javascript" src="https://skyway.io/dist/dev/webrtc-shim/adapter.js"></script>
+  <script type="text/javascript" src="https://skyway.io/dist/dev/0.3/peer.js"></script>
+  <script>
+```
+
+#### PeerJSのアプリを開発する
+
+あとは、普通に開発を行って下さい。注意点は以下のとおりです。
+
+  - TURNサーバを必ず利用する
+  - Edge-to-Edge以外ではVideoは利用できないので、 `getUserMedia` の設定で `video: false` を指定する
+
+
+### 4. サンプル・アプリケーション
+
+簡単なサンプル・アプリケーションを公開中です。
+
+https://skyway.io/examples/edge-examples/
