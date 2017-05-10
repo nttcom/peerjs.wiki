@@ -8,13 +8,15 @@ If you're considering using the IE/Safari plugin, please first confirm the corre
 
 ##### **If you require support or want to use screen sharing in IE or Safari, it is necessary to use our official SkyWay Plugin. In this case, please contact us through [the Contact Form](https://skyway.io/ds/) on the SkyWay Dashboard.**
 
-##Compatibility Matrix
+## Compatibility Matrix
+
 |  |Win7<br>IE9|Win7<br>IE10|Win7<br>IE11|Win8.1<br>IE11|OSX 10.9<br>Safari 7.X|OSX 10.10<br>Safari 8.0|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |GetUserMedia|○|○|○|○|○|○|
 |MediaStream|○|○|○|○|○|○|
 |PeerConnection|○|○|○|○|○|○|
 |DataChannel|Strings only|Strings only|＊|＊|＊|＊|
+
 ＊ Strings, Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array
 
 <br>
