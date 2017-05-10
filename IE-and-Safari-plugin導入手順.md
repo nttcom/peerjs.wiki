@@ -1,4 +1,4 @@
-#IE and Safari plugin導入手順
+# IE and Safari plugin導入手順
 
 ##はじめに
 ここでは[Temasys Communications Pte. Ltd.](https://www.temasys.com.sg/)が無料で配布しているIE/Safari Pluginを使い、WebRTC非対応のInternet ExplorerやSafariでもSkyWayを利用できるようにする方法をご紹介いたします。
@@ -7,18 +7,20 @@ IE/Safari Pluginの導入を検討のお客様は、まず[Temasys Communication
 
 ##### **SkyWayからのサポートを必要とされる場合やIE/Safariでの画面共有機能を利用したい方は、SkyWay公式サポートのプラグインをご使用頂く必要がございます。ご希望の方はダッシュボードの[お問い合わせメニュー](https://skyway.io/ds/)からご連絡ください。**
 
-##動作対象
+## 動作対象
+
 |  |Win7<br>IE9|Win7<br>IE10|Win7<br>IE11|Win8.1<br>IE11|OSX 10.9<br>Safari 7.X|OSX 10.10<br>Safari 8.0|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |GetUserMedia|○|○|○|○|○|○|
 |MediaStream|○|○|○|○|○|○|
 |PeerConnection|○|○|○|○|○|○|
 |DataChannel|Strings only|Strings only|＊|＊|＊|＊|
+
 ＊ Strings, Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array
 
 <br>
 
-##1. HTMLコードにAdapterJSを組み込み、Pluginをインストールする
+## 1. HTMLコードにAdapterJSを組み込み、Pluginをインストールする
 Adapter.jsはTemasysCommunications社が提供しているpolyfillsです。WebRTCをサポートしていないIEやSafariがgetUserMediaや RTCPeerConnectionを利用しようとした際に、Temasys社のIE/Safari pluginのインストールサポートをしてくれます。
 Adapter.jsは下記サイトから直接ダウンロードするかCDN経由で取得し、自身のHTMLコードに取り込んでください。
 - https://github.com/Temasys/AdapterJS
