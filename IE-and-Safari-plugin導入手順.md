@@ -1,6 +1,6 @@
 # IE and Safari plugin導入手順
 
-##はじめに
+## はじめに
 ここでは[Temasys Communications Pte. Ltd.](https://www.temasys.com.sg/)が無料で配布しているIE/Safari Pluginを使い、WebRTC非対応のInternet ExplorerやSafariでもSkyWayを利用できるようにする方法をご紹介いたします。
 
 IE/Safari Pluginの導入を検討のお客様は、まず[Temasys Communications Pte. Ltd.](https://www.temasys.com.sg/)から配布されているプラグインで動作検証を行って下さい。（Temasys社の配布するプラグインに関するサポートは、SkyWayでは行っておりません）
@@ -46,7 +46,7 @@ Adapter.jsを定義したHTMLファイルにIE/Safariでアクセスすると、
 
 <br>
 
-##2. JavaScriptコードを書き換える
+## 2. JavaScriptコードを書き換える
 
 ### 1 - AdapterJS.webRTCReady関数
 プラグインを読み込むのに多少時間がかかる(~100ms)ため、WebRTC APIを呼ぶ際は下記のようなコールバック関数(AdapterJS.webRTCReady)を記述します。
