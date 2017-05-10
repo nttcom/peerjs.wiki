@@ -1,6 +1,6 @@
-#How to integrate the IE and Safari Plugin into your SkyWay Application
+# How to integrate the IE and Safari Plugin into your SkyWay Application
 
-##NOTE
+## NOTE
 This page explains how to integrate the IE and Safari Plugin (free) supported by [Temasys Communications Pte. Ltd.](https://www.temasys.com.sg/) into your SkyWay App, making it compatible with Safari and Internet Explorer.
 
 If you're considering using the IE/Safari plugin, please first confirm the correct operation of your SkyWay application using Temasys's free plugin.
@@ -21,7 +21,7 @@ If you're considering using the IE/Safari plugin, please first confirm the corre
 
 <br>
 
-##1. Import the AdapterJS in your HTML code and Install the Plugin
+## 1. Import the AdapterJS in your HTML code and Install the Plugin
 Temasys provides a polyfill named AdapterJS. AdapterJS provides polyfills and cross-browser helpers for WebRTC. It wraps around the native APIs in Chrome, Opera and Firefox and provides support for WebRTC in Internet Explorer and Safari on Mac and Windows through the available Temasys IE and Safari Plugins.
 Please get it from below(github or cdn) and import in your HTML code.
 
@@ -48,7 +48,7 @@ In versions of IE and Safari that don't support WebRTC natively, AdapterJS will 
 
 <br>
 
-##2. Changes your JavaScript code
+## 2. Changes your JavaScript code
 
 ### 1- AdapterJS.webRTCReady function
 Your browser might take a bit of time to load up the plugin (~100ms).
